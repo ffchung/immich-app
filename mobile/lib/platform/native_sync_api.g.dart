@@ -40,7 +40,7 @@ class PlatformAsset {
     this.updatedAt,
     this.width,
     this.height,
-    required this.durationInSeconds,
+    required this.durationInMilliseconds,
     required this.orientation,
     required this.isFavorite,
     this.adjustmentTime,
@@ -63,7 +63,7 @@ class PlatformAsset {
 
   int? height;
 
-  int durationInSeconds;
+  int durationInMilliseconds;
 
   int orientation;
 
@@ -86,7 +86,7 @@ class PlatformAsset {
       updatedAt,
       width,
       height,
-      durationInSeconds,
+      durationInMilliseconds,
       orientation,
       isFavorite,
       adjustmentTime,
@@ -110,7 +110,7 @@ class PlatformAsset {
       updatedAt: result[4] as int?,
       width: result[5] as int?,
       height: result[6] as int?,
-      durationInSeconds: result[7]! as int,
+      durationInMilliseconds: result[7]! as int,
       orientation: result[8]! as int,
       isFavorite: result[9]! as bool,
       adjustmentTime: result[10] as int?,

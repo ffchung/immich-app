@@ -242,13 +242,13 @@ class Drift extends $Drift implements IDatabaseRepository {
               (v22.trashedLocalAssetEntity, v22.trashedLocalAssetEntity.durationInMilliseconds),
             ];
             for (final (table, column) in migrations) {
-              await m.alterTable(TableMigration(
-                table,
-                columnTransformer: {
-                  column: const CustomExpression('duration_in_seconds * 1000'),
-                },
-                newColumns: [column],
-              ));
+              await m.alterTable(
+                TableMigration(
+                  table,
+                  columnTransformer: {column: const CustomExpression('duration_in_seconds * 1000')},
+                  newColumns: [column],
+                ),
+              );
             }
           },
         ),

@@ -246,7 +246,6 @@ class Drift extends $Drift implements IDatabaseRepository {
                 TableMigration(
                   table,
                   columnTransformer: {column: const CustomExpression('duration_in_seconds * 1000')},
-                  newColumns: [column],
                 ),
               );
             }

@@ -448,6 +448,10 @@ class SystemConfigOAuthDto {
   mobileRedirectUri!: string;
 
   @IsString()
+  @ApiProperty({ description: 'OAuth prompt parameter (e.g. select_account, login, consent)' })
+  prompt!: string;
+
+  @IsString()
   @ApiProperty({ description: 'Scope' })
   scope!: string;
 

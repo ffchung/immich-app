@@ -384,8 +384,8 @@ class RemoteAssetEntity extends Table
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  late final GeneratedColumn<int> durationInMilliseconds = GeneratedColumn<int>(
-    'duration_in_milliseconds',
+  late final GeneratedColumn<int> durationInSeconds = GeneratedColumn<int>(
+    'duration_in_seconds',
     aliasedName,
     true,
     type: DriftSqlType.int,
@@ -495,7 +495,7 @@ class RemoteAssetEntity extends Table
     updatedAt,
     width,
     height,
-    durationInMilliseconds,
+    durationInSeconds,
     id,
     checksum,
     isFavorite,
@@ -544,9 +544,9 @@ class RemoteAssetEntity extends Table
         DriftSqlType.int,
         data['${effectivePrefix}height'],
       ),
-      durationInMilliseconds: attachedDatabase.typeMapping.read(
+      durationInSeconds: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}duration_in_milliseconds'],
+        data['${effectivePrefix}duration_in_seconds'],
       ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -618,7 +618,7 @@ class RemoteAssetEntityData extends DataClass
   final DateTime updatedAt;
   final int? width;
   final int? height;
-  final int? durationInMilliseconds;
+  final int? durationInSeconds;
   final String id;
   final String checksum;
   final bool isFavorite;
@@ -638,7 +638,7 @@ class RemoteAssetEntityData extends DataClass
     required this.updatedAt,
     this.width,
     this.height,
-    this.durationInMilliseconds,
+    this.durationInSeconds,
     required this.id,
     required this.checksum,
     required this.isFavorite,
@@ -665,8 +665,8 @@ class RemoteAssetEntityData extends DataClass
     if (!nullToAbsent || height != null) {
       map['height'] = Variable<int>(height);
     }
-    if (!nullToAbsent || durationInMilliseconds != null) {
-      map['duration_in_milliseconds'] = Variable<int>(durationInMilliseconds);
+    if (!nullToAbsent || durationInSeconds != null) {
+      map['duration_in_seconds'] = Variable<int>(durationInSeconds);
     }
     map['id'] = Variable<String>(id);
     map['checksum'] = Variable<String>(checksum);
@@ -707,9 +707,7 @@ class RemoteAssetEntityData extends DataClass
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       width: serializer.fromJson<int?>(json['width']),
       height: serializer.fromJson<int?>(json['height']),
-      durationInMilliseconds: serializer.fromJson<int?>(
-        json['durationInMilliseconds'],
-      ),
+      durationInSeconds: serializer.fromJson<int?>(json['durationInSeconds']),
       id: serializer.fromJson<String>(json['id']),
       checksum: serializer.fromJson<String>(json['checksum']),
       isFavorite: serializer.fromJson<bool>(json['isFavorite']),
@@ -734,7 +732,7 @@ class RemoteAssetEntityData extends DataClass
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'width': serializer.toJson<int?>(width),
       'height': serializer.toJson<int?>(height),
-      'durationInMilliseconds': serializer.toJson<int?>(durationInMilliseconds),
+      'durationInSeconds': serializer.toJson<int?>(durationInSeconds),
       'id': serializer.toJson<String>(id),
       'checksum': serializer.toJson<String>(checksum),
       'isFavorite': serializer.toJson<bool>(isFavorite),
@@ -757,7 +755,7 @@ class RemoteAssetEntityData extends DataClass
     DateTime? updatedAt,
     Value<int?> width = const Value.absent(),
     Value<int?> height = const Value.absent(),
-    Value<int?> durationInMilliseconds = const Value.absent(),
+    Value<int?> durationInSeconds = const Value.absent(),
     String? id,
     String? checksum,
     bool? isFavorite,
@@ -777,9 +775,9 @@ class RemoteAssetEntityData extends DataClass
     updatedAt: updatedAt ?? this.updatedAt,
     width: width.present ? width.value : this.width,
     height: height.present ? height.value : this.height,
-    durationInMilliseconds: durationInMilliseconds.present
-        ? durationInMilliseconds.value
-        : this.durationInMilliseconds,
+    durationInSeconds: durationInSeconds.present
+        ? durationInSeconds.value
+        : this.durationInSeconds,
     id: id ?? this.id,
     checksum: checksum ?? this.checksum,
     isFavorite: isFavorite ?? this.isFavorite,
@@ -805,9 +803,9 @@ class RemoteAssetEntityData extends DataClass
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       width: data.width.present ? data.width.value : this.width,
       height: data.height.present ? data.height.value : this.height,
-      durationInMilliseconds: data.durationInMilliseconds.present
-          ? data.durationInMilliseconds.value
-          : this.durationInMilliseconds,
+      durationInSeconds: data.durationInSeconds.present
+          ? data.durationInSeconds.value
+          : this.durationInSeconds,
       id: data.id.present ? data.id.value : this.id,
       checksum: data.checksum.present ? data.checksum.value : this.checksum,
       isFavorite: data.isFavorite.present
@@ -840,7 +838,7 @@ class RemoteAssetEntityData extends DataClass
           ..write('updatedAt: $updatedAt, ')
           ..write('width: $width, ')
           ..write('height: $height, ')
-          ..write('durationInMilliseconds: $durationInMilliseconds, ')
+          ..write('durationInSeconds: $durationInSeconds, ')
           ..write('id: $id, ')
           ..write('checksum: $checksum, ')
           ..write('isFavorite: $isFavorite, ')
@@ -865,7 +863,7 @@ class RemoteAssetEntityData extends DataClass
     updatedAt,
     width,
     height,
-    durationInMilliseconds,
+    durationInSeconds,
     id,
     checksum,
     isFavorite,
@@ -889,7 +887,7 @@ class RemoteAssetEntityData extends DataClass
           other.updatedAt == this.updatedAt &&
           other.width == this.width &&
           other.height == this.height &&
-          other.durationInMilliseconds == this.durationInMilliseconds &&
+          other.durationInSeconds == this.durationInSeconds &&
           other.id == this.id &&
           other.checksum == this.checksum &&
           other.isFavorite == this.isFavorite &&
@@ -912,7 +910,7 @@ class RemoteAssetEntityCompanion
   final Value<DateTime> updatedAt;
   final Value<int?> width;
   final Value<int?> height;
-  final Value<int?> durationInMilliseconds;
+  final Value<int?> durationInSeconds;
   final Value<String> id;
   final Value<String> checksum;
   final Value<bool> isFavorite;
@@ -932,7 +930,7 @@ class RemoteAssetEntityCompanion
     this.updatedAt = const Value.absent(),
     this.width = const Value.absent(),
     this.height = const Value.absent(),
-    this.durationInMilliseconds = const Value.absent(),
+    this.durationInSeconds = const Value.absent(),
     this.id = const Value.absent(),
     this.checksum = const Value.absent(),
     this.isFavorite = const Value.absent(),
@@ -953,7 +951,7 @@ class RemoteAssetEntityCompanion
     this.updatedAt = const Value.absent(),
     this.width = const Value.absent(),
     this.height = const Value.absent(),
-    this.durationInMilliseconds = const Value.absent(),
+    this.durationInSeconds = const Value.absent(),
     required String id,
     required String checksum,
     this.isFavorite = const Value.absent(),
@@ -979,7 +977,7 @@ class RemoteAssetEntityCompanion
     Expression<DateTime>? updatedAt,
     Expression<int>? width,
     Expression<int>? height,
-    Expression<int>? durationInMilliseconds,
+    Expression<int>? durationInSeconds,
     Expression<String>? id,
     Expression<String>? checksum,
     Expression<bool>? isFavorite,
@@ -1000,8 +998,7 @@ class RemoteAssetEntityCompanion
       if (updatedAt != null) 'updated_at': updatedAt,
       if (width != null) 'width': width,
       if (height != null) 'height': height,
-      if (durationInMilliseconds != null)
-        'duration_in_milliseconds': durationInMilliseconds,
+      if (durationInSeconds != null) 'duration_in_seconds': durationInSeconds,
       if (id != null) 'id': id,
       if (checksum != null) 'checksum': checksum,
       if (isFavorite != null) 'is_favorite': isFavorite,
@@ -1024,7 +1021,7 @@ class RemoteAssetEntityCompanion
     Value<DateTime>? updatedAt,
     Value<int?>? width,
     Value<int?>? height,
-    Value<int?>? durationInMilliseconds,
+    Value<int?>? durationInSeconds,
     Value<String>? id,
     Value<String>? checksum,
     Value<bool>? isFavorite,
@@ -1045,8 +1042,7 @@ class RemoteAssetEntityCompanion
       updatedAt: updatedAt ?? this.updatedAt,
       width: width ?? this.width,
       height: height ?? this.height,
-      durationInMilliseconds:
-          durationInMilliseconds ?? this.durationInMilliseconds,
+      durationInSeconds: durationInSeconds ?? this.durationInSeconds,
       id: id ?? this.id,
       checksum: checksum ?? this.checksum,
       isFavorite: isFavorite ?? this.isFavorite,
@@ -1083,10 +1079,8 @@ class RemoteAssetEntityCompanion
     if (height.present) {
       map['height'] = Variable<int>(height.value);
     }
-    if (durationInMilliseconds.present) {
-      map['duration_in_milliseconds'] = Variable<int>(
-        durationInMilliseconds.value,
-      );
+    if (durationInSeconds.present) {
+      map['duration_in_seconds'] = Variable<int>(durationInSeconds.value);
     }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
@@ -1136,7 +1130,7 @@ class RemoteAssetEntityCompanion
           ..write('updatedAt: $updatedAt, ')
           ..write('width: $width, ')
           ..write('height: $height, ')
-          ..write('durationInMilliseconds: $durationInMilliseconds, ')
+          ..write('durationInSeconds: $durationInSeconds, ')
           ..write('id: $id, ')
           ..write('checksum: $checksum, ')
           ..write('isFavorite: $isFavorite, ')
@@ -1490,8 +1484,8 @@ class LocalAssetEntity extends Table
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  late final GeneratedColumn<int> durationInMilliseconds = GeneratedColumn<int>(
-    'duration_in_milliseconds',
+  late final GeneratedColumn<int> durationInSeconds = GeneratedColumn<int>(
+    'duration_in_seconds',
     aliasedName,
     true,
     type: DriftSqlType.int,
@@ -1575,7 +1569,7 @@ class LocalAssetEntity extends Table
     updatedAt,
     width,
     height,
-    durationInMilliseconds,
+    durationInSeconds,
     id,
     checksum,
     isFavorite,
@@ -1621,9 +1615,9 @@ class LocalAssetEntity extends Table
         DriftSqlType.int,
         data['${effectivePrefix}height'],
       ),
-      durationInMilliseconds: attachedDatabase.typeMapping.read(
+      durationInSeconds: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}duration_in_milliseconds'],
+        data['${effectivePrefix}duration_in_seconds'],
       ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -1683,7 +1677,7 @@ class LocalAssetEntityData extends DataClass
   final DateTime updatedAt;
   final int? width;
   final int? height;
-  final int? durationInMilliseconds;
+  final int? durationInSeconds;
   final String id;
   final String? checksum;
   final bool isFavorite;
@@ -1700,7 +1694,7 @@ class LocalAssetEntityData extends DataClass
     required this.updatedAt,
     this.width,
     this.height,
-    this.durationInMilliseconds,
+    this.durationInSeconds,
     required this.id,
     this.checksum,
     required this.isFavorite,
@@ -1724,8 +1718,8 @@ class LocalAssetEntityData extends DataClass
     if (!nullToAbsent || height != null) {
       map['height'] = Variable<int>(height);
     }
-    if (!nullToAbsent || durationInMilliseconds != null) {
-      map['duration_in_milliseconds'] = Variable<int>(durationInMilliseconds);
+    if (!nullToAbsent || durationInSeconds != null) {
+      map['duration_in_seconds'] = Variable<int>(durationInSeconds);
     }
     map['id'] = Variable<String>(id);
     if (!nullToAbsent || checksum != null) {
@@ -1761,9 +1755,7 @@ class LocalAssetEntityData extends DataClass
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       width: serializer.fromJson<int?>(json['width']),
       height: serializer.fromJson<int?>(json['height']),
-      durationInMilliseconds: serializer.fromJson<int?>(
-        json['durationInMilliseconds'],
-      ),
+      durationInSeconds: serializer.fromJson<int?>(json['durationInSeconds']),
       id: serializer.fromJson<String>(json['id']),
       checksum: serializer.fromJson<String?>(json['checksum']),
       isFavorite: serializer.fromJson<bool>(json['isFavorite']),
@@ -1785,7 +1777,7 @@ class LocalAssetEntityData extends DataClass
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'width': serializer.toJson<int?>(width),
       'height': serializer.toJson<int?>(height),
-      'durationInMilliseconds': serializer.toJson<int?>(durationInMilliseconds),
+      'durationInSeconds': serializer.toJson<int?>(durationInSeconds),
       'id': serializer.toJson<String>(id),
       'checksum': serializer.toJson<String?>(checksum),
       'isFavorite': serializer.toJson<bool>(isFavorite),
@@ -1805,7 +1797,7 @@ class LocalAssetEntityData extends DataClass
     DateTime? updatedAt,
     Value<int?> width = const Value.absent(),
     Value<int?> height = const Value.absent(),
-    Value<int?> durationInMilliseconds = const Value.absent(),
+    Value<int?> durationInSeconds = const Value.absent(),
     String? id,
     Value<String?> checksum = const Value.absent(),
     bool? isFavorite,
@@ -1822,9 +1814,9 @@ class LocalAssetEntityData extends DataClass
     updatedAt: updatedAt ?? this.updatedAt,
     width: width.present ? width.value : this.width,
     height: height.present ? height.value : this.height,
-    durationInMilliseconds: durationInMilliseconds.present
-        ? durationInMilliseconds.value
-        : this.durationInMilliseconds,
+    durationInSeconds: durationInSeconds.present
+        ? durationInSeconds.value
+        : this.durationInSeconds,
     id: id ?? this.id,
     checksum: checksum.present ? checksum.value : this.checksum,
     isFavorite: isFavorite ?? this.isFavorite,
@@ -1845,9 +1837,9 @@ class LocalAssetEntityData extends DataClass
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       width: data.width.present ? data.width.value : this.width,
       height: data.height.present ? data.height.value : this.height,
-      durationInMilliseconds: data.durationInMilliseconds.present
-          ? data.durationInMilliseconds.value
-          : this.durationInMilliseconds,
+      durationInSeconds: data.durationInSeconds.present
+          ? data.durationInSeconds.value
+          : this.durationInSeconds,
       id: data.id.present ? data.id.value : this.id,
       checksum: data.checksum.present ? data.checksum.value : this.checksum,
       isFavorite: data.isFavorite.present
@@ -1877,7 +1869,7 @@ class LocalAssetEntityData extends DataClass
           ..write('updatedAt: $updatedAt, ')
           ..write('width: $width, ')
           ..write('height: $height, ')
-          ..write('durationInMilliseconds: $durationInMilliseconds, ')
+          ..write('durationInSeconds: $durationInSeconds, ')
           ..write('id: $id, ')
           ..write('checksum: $checksum, ')
           ..write('isFavorite: $isFavorite, ')
@@ -1899,7 +1891,7 @@ class LocalAssetEntityData extends DataClass
     updatedAt,
     width,
     height,
-    durationInMilliseconds,
+    durationInSeconds,
     id,
     checksum,
     isFavorite,
@@ -1920,7 +1912,7 @@ class LocalAssetEntityData extends DataClass
           other.updatedAt == this.updatedAt &&
           other.width == this.width &&
           other.height == this.height &&
-          other.durationInMilliseconds == this.durationInMilliseconds &&
+          other.durationInSeconds == this.durationInSeconds &&
           other.id == this.id &&
           other.checksum == this.checksum &&
           other.isFavorite == this.isFavorite &&
@@ -1939,7 +1931,7 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
   final Value<DateTime> updatedAt;
   final Value<int?> width;
   final Value<int?> height;
-  final Value<int?> durationInMilliseconds;
+  final Value<int?> durationInSeconds;
   final Value<String> id;
   final Value<String?> checksum;
   final Value<bool> isFavorite;
@@ -1956,7 +1948,7 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
     this.updatedAt = const Value.absent(),
     this.width = const Value.absent(),
     this.height = const Value.absent(),
-    this.durationInMilliseconds = const Value.absent(),
+    this.durationInSeconds = const Value.absent(),
     this.id = const Value.absent(),
     this.checksum = const Value.absent(),
     this.isFavorite = const Value.absent(),
@@ -1974,7 +1966,7 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
     this.updatedAt = const Value.absent(),
     this.width = const Value.absent(),
     this.height = const Value.absent(),
-    this.durationInMilliseconds = const Value.absent(),
+    this.durationInSeconds = const Value.absent(),
     required String id,
     this.checksum = const Value.absent(),
     this.isFavorite = const Value.absent(),
@@ -1994,7 +1986,7 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
     Expression<DateTime>? updatedAt,
     Expression<int>? width,
     Expression<int>? height,
-    Expression<int>? durationInMilliseconds,
+    Expression<int>? durationInSeconds,
     Expression<String>? id,
     Expression<String>? checksum,
     Expression<bool>? isFavorite,
@@ -2012,8 +2004,7 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
       if (updatedAt != null) 'updated_at': updatedAt,
       if (width != null) 'width': width,
       if (height != null) 'height': height,
-      if (durationInMilliseconds != null)
-        'duration_in_milliseconds': durationInMilliseconds,
+      if (durationInSeconds != null) 'duration_in_seconds': durationInSeconds,
       if (id != null) 'id': id,
       if (checksum != null) 'checksum': checksum,
       if (isFavorite != null) 'is_favorite': isFavorite,
@@ -2033,7 +2024,7 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
     Value<DateTime>? updatedAt,
     Value<int?>? width,
     Value<int?>? height,
-    Value<int?>? durationInMilliseconds,
+    Value<int?>? durationInSeconds,
     Value<String>? id,
     Value<String?>? checksum,
     Value<bool>? isFavorite,
@@ -2051,8 +2042,7 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
       updatedAt: updatedAt ?? this.updatedAt,
       width: width ?? this.width,
       height: height ?? this.height,
-      durationInMilliseconds:
-          durationInMilliseconds ?? this.durationInMilliseconds,
+      durationInSeconds: durationInSeconds ?? this.durationInSeconds,
       id: id ?? this.id,
       checksum: checksum ?? this.checksum,
       isFavorite: isFavorite ?? this.isFavorite,
@@ -2086,10 +2076,8 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
     if (height.present) {
       map['height'] = Variable<int>(height.value);
     }
-    if (durationInMilliseconds.present) {
-      map['duration_in_milliseconds'] = Variable<int>(
-        durationInMilliseconds.value,
-      );
+    if (durationInSeconds.present) {
+      map['duration_in_seconds'] = Variable<int>(durationInSeconds.value);
     }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
@@ -2130,7 +2118,7 @@ class LocalAssetEntityCompanion extends UpdateCompanion<LocalAssetEntityData> {
           ..write('updatedAt: $updatedAt, ')
           ..write('width: $width, ')
           ..write('height: $height, ')
-          ..write('durationInMilliseconds: $durationInMilliseconds, ')
+          ..write('durationInSeconds: $durationInSeconds, ')
           ..write('id: $id, ')
           ..write('checksum: $checksum, ')
           ..write('isFavorite: $isFavorite, ')
@@ -7815,8 +7803,8 @@ class TrashedLocalAssetEntity extends Table
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  late final GeneratedColumn<int> durationInMilliseconds = GeneratedColumn<int>(
-    'duration_in_milliseconds',
+  late final GeneratedColumn<int> durationInSeconds = GeneratedColumn<int>(
+    'duration_in_seconds',
     aliasedName,
     true,
     type: DriftSqlType.int,
@@ -7885,7 +7873,7 @@ class TrashedLocalAssetEntity extends Table
     updatedAt,
     width,
     height,
-    durationInMilliseconds,
+    durationInSeconds,
     id,
     albumId,
     checksum,
@@ -7932,9 +7920,9 @@ class TrashedLocalAssetEntity extends Table
         DriftSqlType.int,
         data['${effectivePrefix}height'],
       ),
-      durationInMilliseconds: attachedDatabase.typeMapping.read(
+      durationInSeconds: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}duration_in_milliseconds'],
+        data['${effectivePrefix}duration_in_seconds'],
       ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -7986,7 +7974,7 @@ class TrashedLocalAssetEntityData extends DataClass
   final DateTime updatedAt;
   final int? width;
   final int? height;
-  final int? durationInMilliseconds;
+  final int? durationInSeconds;
   final String id;
   final String albumId;
   final String? checksum;
@@ -8001,7 +7989,7 @@ class TrashedLocalAssetEntityData extends DataClass
     required this.updatedAt,
     this.width,
     this.height,
-    this.durationInMilliseconds,
+    this.durationInSeconds,
     required this.id,
     required this.albumId,
     this.checksum,
@@ -8023,8 +8011,8 @@ class TrashedLocalAssetEntityData extends DataClass
     if (!nullToAbsent || height != null) {
       map['height'] = Variable<int>(height);
     }
-    if (!nullToAbsent || durationInMilliseconds != null) {
-      map['duration_in_milliseconds'] = Variable<int>(durationInMilliseconds);
+    if (!nullToAbsent || durationInSeconds != null) {
+      map['duration_in_seconds'] = Variable<int>(durationInSeconds);
     }
     map['id'] = Variable<String>(id);
     map['album_id'] = Variable<String>(albumId);
@@ -8050,9 +8038,7 @@ class TrashedLocalAssetEntityData extends DataClass
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       width: serializer.fromJson<int?>(json['width']),
       height: serializer.fromJson<int?>(json['height']),
-      durationInMilliseconds: serializer.fromJson<int?>(
-        json['durationInMilliseconds'],
-      ),
+      durationInSeconds: serializer.fromJson<int?>(json['durationInSeconds']),
       id: serializer.fromJson<String>(json['id']),
       albumId: serializer.fromJson<String>(json['albumId']),
       checksum: serializer.fromJson<String?>(json['checksum']),
@@ -8072,7 +8058,7 @@ class TrashedLocalAssetEntityData extends DataClass
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'width': serializer.toJson<int?>(width),
       'height': serializer.toJson<int?>(height),
-      'durationInMilliseconds': serializer.toJson<int?>(durationInMilliseconds),
+      'durationInSeconds': serializer.toJson<int?>(durationInSeconds),
       'id': serializer.toJson<String>(id),
       'albumId': serializer.toJson<String>(albumId),
       'checksum': serializer.toJson<String?>(checksum),
@@ -8090,7 +8076,7 @@ class TrashedLocalAssetEntityData extends DataClass
     DateTime? updatedAt,
     Value<int?> width = const Value.absent(),
     Value<int?> height = const Value.absent(),
-    Value<int?> durationInMilliseconds = const Value.absent(),
+    Value<int?> durationInSeconds = const Value.absent(),
     String? id,
     String? albumId,
     Value<String?> checksum = const Value.absent(),
@@ -8105,9 +8091,9 @@ class TrashedLocalAssetEntityData extends DataClass
     updatedAt: updatedAt ?? this.updatedAt,
     width: width.present ? width.value : this.width,
     height: height.present ? height.value : this.height,
-    durationInMilliseconds: durationInMilliseconds.present
-        ? durationInMilliseconds.value
-        : this.durationInMilliseconds,
+    durationInSeconds: durationInSeconds.present
+        ? durationInSeconds.value
+        : this.durationInSeconds,
     id: id ?? this.id,
     albumId: albumId ?? this.albumId,
     checksum: checksum.present ? checksum.value : this.checksum,
@@ -8126,9 +8112,9 @@ class TrashedLocalAssetEntityData extends DataClass
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       width: data.width.present ? data.width.value : this.width,
       height: data.height.present ? data.height.value : this.height,
-      durationInMilliseconds: data.durationInMilliseconds.present
-          ? data.durationInMilliseconds.value
-          : this.durationInMilliseconds,
+      durationInSeconds: data.durationInSeconds.present
+          ? data.durationInSeconds.value
+          : this.durationInSeconds,
       id: data.id.present ? data.id.value : this.id,
       albumId: data.albumId.present ? data.albumId.value : this.albumId,
       checksum: data.checksum.present ? data.checksum.value : this.checksum,
@@ -8154,7 +8140,7 @@ class TrashedLocalAssetEntityData extends DataClass
           ..write('updatedAt: $updatedAt, ')
           ..write('width: $width, ')
           ..write('height: $height, ')
-          ..write('durationInMilliseconds: $durationInMilliseconds, ')
+          ..write('durationInSeconds: $durationInSeconds, ')
           ..write('id: $id, ')
           ..write('albumId: $albumId, ')
           ..write('checksum: $checksum, ')
@@ -8174,7 +8160,7 @@ class TrashedLocalAssetEntityData extends DataClass
     updatedAt,
     width,
     height,
-    durationInMilliseconds,
+    durationInSeconds,
     id,
     albumId,
     checksum,
@@ -8193,7 +8179,7 @@ class TrashedLocalAssetEntityData extends DataClass
           other.updatedAt == this.updatedAt &&
           other.width == this.width &&
           other.height == this.height &&
-          other.durationInMilliseconds == this.durationInMilliseconds &&
+          other.durationInSeconds == this.durationInSeconds &&
           other.id == this.id &&
           other.albumId == this.albumId &&
           other.checksum == this.checksum &&
@@ -8211,7 +8197,7 @@ class TrashedLocalAssetEntityCompanion
   final Value<DateTime> updatedAt;
   final Value<int?> width;
   final Value<int?> height;
-  final Value<int?> durationInMilliseconds;
+  final Value<int?> durationInSeconds;
   final Value<String> id;
   final Value<String> albumId;
   final Value<String?> checksum;
@@ -8226,7 +8212,7 @@ class TrashedLocalAssetEntityCompanion
     this.updatedAt = const Value.absent(),
     this.width = const Value.absent(),
     this.height = const Value.absent(),
-    this.durationInMilliseconds = const Value.absent(),
+    this.durationInSeconds = const Value.absent(),
     this.id = const Value.absent(),
     this.albumId = const Value.absent(),
     this.checksum = const Value.absent(),
@@ -8242,7 +8228,7 @@ class TrashedLocalAssetEntityCompanion
     this.updatedAt = const Value.absent(),
     this.width = const Value.absent(),
     this.height = const Value.absent(),
-    this.durationInMilliseconds = const Value.absent(),
+    this.durationInSeconds = const Value.absent(),
     required String id,
     required String albumId,
     this.checksum = const Value.absent(),
@@ -8262,7 +8248,7 @@ class TrashedLocalAssetEntityCompanion
     Expression<DateTime>? updatedAt,
     Expression<int>? width,
     Expression<int>? height,
-    Expression<int>? durationInMilliseconds,
+    Expression<int>? durationInSeconds,
     Expression<String>? id,
     Expression<String>? albumId,
     Expression<String>? checksum,
@@ -8278,8 +8264,7 @@ class TrashedLocalAssetEntityCompanion
       if (updatedAt != null) 'updated_at': updatedAt,
       if (width != null) 'width': width,
       if (height != null) 'height': height,
-      if (durationInMilliseconds != null)
-        'duration_in_milliseconds': durationInMilliseconds,
+      if (durationInSeconds != null) 'duration_in_seconds': durationInSeconds,
       if (id != null) 'id': id,
       if (albumId != null) 'album_id': albumId,
       if (checksum != null) 'checksum': checksum,
@@ -8297,7 +8282,7 @@ class TrashedLocalAssetEntityCompanion
     Value<DateTime>? updatedAt,
     Value<int?>? width,
     Value<int?>? height,
-    Value<int?>? durationInMilliseconds,
+    Value<int?>? durationInSeconds,
     Value<String>? id,
     Value<String>? albumId,
     Value<String?>? checksum,
@@ -8313,8 +8298,7 @@ class TrashedLocalAssetEntityCompanion
       updatedAt: updatedAt ?? this.updatedAt,
       width: width ?? this.width,
       height: height ?? this.height,
-      durationInMilliseconds:
-          durationInMilliseconds ?? this.durationInMilliseconds,
+      durationInSeconds: durationInSeconds ?? this.durationInSeconds,
       id: id ?? this.id,
       albumId: albumId ?? this.albumId,
       checksum: checksum ?? this.checksum,
@@ -8346,10 +8330,8 @@ class TrashedLocalAssetEntityCompanion
     if (height.present) {
       map['height'] = Variable<int>(height.value);
     }
-    if (durationInMilliseconds.present) {
-      map['duration_in_milliseconds'] = Variable<int>(
-        durationInMilliseconds.value,
-      );
+    if (durationInSeconds.present) {
+      map['duration_in_seconds'] = Variable<int>(durationInSeconds.value);
     }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
@@ -8384,7 +8366,7 @@ class TrashedLocalAssetEntityCompanion
           ..write('updatedAt: $updatedAt, ')
           ..write('width: $width, ')
           ..write('height: $height, ')
-          ..write('durationInMilliseconds: $durationInMilliseconds, ')
+          ..write('durationInSeconds: $durationInSeconds, ')
           ..write('id: $id, ')
           ..write('albumId: $albumId, ')
           ..write('checksum: $checksum, ')
@@ -8392,6 +8374,299 @@ class TrashedLocalAssetEntityCompanion
           ..write('orientation: $orientation, ')
           ..write('source: $source, ')
           ..write('playbackStyle: $playbackStyle')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class AssetEditEntity extends Table
+    with TableInfo<AssetEditEntity, AssetEditEntityData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  AssetEditEntity(this.attachedDatabase, [this._alias]);
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  late final GeneratedColumn<String> assetId = GeneratedColumn<String>(
+    'asset_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES remote_asset_entity (id) ON DELETE CASCADE',
+    ),
+  );
+  late final GeneratedColumn<int> action = GeneratedColumn<int>(
+    'action',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  late final GeneratedColumn<Uint8List> parameters = GeneratedColumn<Uint8List>(
+    'parameters',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  late final GeneratedColumn<int> sequence = GeneratedColumn<int>(
+    'sequence',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    assetId,
+    action,
+    parameters,
+    sequence,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'asset_edit_entity';
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AssetEditEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssetEditEntityData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      assetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}asset_id'],
+      )!,
+      action: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}action'],
+      )!,
+      parameters: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}parameters'],
+      )!,
+      sequence: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sequence'],
+      )!,
+    );
+  }
+
+  @override
+  AssetEditEntity createAlias(String alias) {
+    return AssetEditEntity(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+  @override
+  bool get isStrict => true;
+}
+
+class AssetEditEntityData extends DataClass
+    implements Insertable<AssetEditEntityData> {
+  final String id;
+  final String assetId;
+  final int action;
+  final Uint8List parameters;
+  final int sequence;
+  const AssetEditEntityData({
+    required this.id,
+    required this.assetId,
+    required this.action,
+    required this.parameters,
+    required this.sequence,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['asset_id'] = Variable<String>(assetId);
+    map['action'] = Variable<int>(action);
+    map['parameters'] = Variable<Uint8List>(parameters);
+    map['sequence'] = Variable<int>(sequence);
+    return map;
+  }
+
+  factory AssetEditEntityData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssetEditEntityData(
+      id: serializer.fromJson<String>(json['id']),
+      assetId: serializer.fromJson<String>(json['assetId']),
+      action: serializer.fromJson<int>(json['action']),
+      parameters: serializer.fromJson<Uint8List>(json['parameters']),
+      sequence: serializer.fromJson<int>(json['sequence']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'assetId': serializer.toJson<String>(assetId),
+      'action': serializer.toJson<int>(action),
+      'parameters': serializer.toJson<Uint8List>(parameters),
+      'sequence': serializer.toJson<int>(sequence),
+    };
+  }
+
+  AssetEditEntityData copyWith({
+    String? id,
+    String? assetId,
+    int? action,
+    Uint8List? parameters,
+    int? sequence,
+  }) => AssetEditEntityData(
+    id: id ?? this.id,
+    assetId: assetId ?? this.assetId,
+    action: action ?? this.action,
+    parameters: parameters ?? this.parameters,
+    sequence: sequence ?? this.sequence,
+  );
+  AssetEditEntityData copyWithCompanion(AssetEditEntityCompanion data) {
+    return AssetEditEntityData(
+      id: data.id.present ? data.id.value : this.id,
+      assetId: data.assetId.present ? data.assetId.value : this.assetId,
+      action: data.action.present ? data.action.value : this.action,
+      parameters: data.parameters.present
+          ? data.parameters.value
+          : this.parameters,
+      sequence: data.sequence.present ? data.sequence.value : this.sequence,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssetEditEntityData(')
+          ..write('id: $id, ')
+          ..write('assetId: $assetId, ')
+          ..write('action: $action, ')
+          ..write('parameters: $parameters, ')
+          ..write('sequence: $sequence')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    assetId,
+    action,
+    $driftBlobEquality.hash(parameters),
+    sequence,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssetEditEntityData &&
+          other.id == this.id &&
+          other.assetId == this.assetId &&
+          other.action == this.action &&
+          $driftBlobEquality.equals(other.parameters, this.parameters) &&
+          other.sequence == this.sequence);
+}
+
+class AssetEditEntityCompanion extends UpdateCompanion<AssetEditEntityData> {
+  final Value<String> id;
+  final Value<String> assetId;
+  final Value<int> action;
+  final Value<Uint8List> parameters;
+  final Value<int> sequence;
+  const AssetEditEntityCompanion({
+    this.id = const Value.absent(),
+    this.assetId = const Value.absent(),
+    this.action = const Value.absent(),
+    this.parameters = const Value.absent(),
+    this.sequence = const Value.absent(),
+  });
+  AssetEditEntityCompanion.insert({
+    required String id,
+    required String assetId,
+    required int action,
+    required Uint8List parameters,
+    required int sequence,
+  }) : id = Value(id),
+       assetId = Value(assetId),
+       action = Value(action),
+       parameters = Value(parameters),
+       sequence = Value(sequence);
+  static Insertable<AssetEditEntityData> custom({
+    Expression<String>? id,
+    Expression<String>? assetId,
+    Expression<int>? action,
+    Expression<Uint8List>? parameters,
+    Expression<int>? sequence,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (assetId != null) 'asset_id': assetId,
+      if (action != null) 'action': action,
+      if (parameters != null) 'parameters': parameters,
+      if (sequence != null) 'sequence': sequence,
+    });
+  }
+
+  AssetEditEntityCompanion copyWith({
+    Value<String>? id,
+    Value<String>? assetId,
+    Value<int>? action,
+    Value<Uint8List>? parameters,
+    Value<int>? sequence,
+  }) {
+    return AssetEditEntityCompanion(
+      id: id ?? this.id,
+      assetId: assetId ?? this.assetId,
+      action: action ?? this.action,
+      parameters: parameters ?? this.parameters,
+      sequence: sequence ?? this.sequence,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (assetId.present) {
+      map['asset_id'] = Variable<String>(assetId.value);
+    }
+    if (action.present) {
+      map['action'] = Variable<int>(action.value);
+    }
+    if (parameters.present) {
+      map['parameters'] = Variable<Uint8List>(parameters.value);
+    }
+    if (sequence.present) {
+      map['sequence'] = Variable<int>(sequence.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssetEditEntityCompanion(')
+          ..write('id: $id, ')
+          ..write('assetId: $assetId, ')
+          ..write('action: $action, ')
+          ..write('parameters: $parameters, ')
+          ..write('sequence: $sequence')
           ..write(')'))
         .toString();
   }
@@ -8472,6 +8747,7 @@ class DatabaseAtV22 extends GeneratedDatabase {
   late final StoreEntity storeEntity = StoreEntity(this);
   late final TrashedLocalAssetEntity trashedLocalAssetEntity =
       TrashedLocalAssetEntity(this);
+  late final AssetEditEntity assetEditEntity = AssetEditEntity(this);
   late final Index idxPartnerSharedWithId = Index(
     'idx_partner_shared_with_id',
     'CREATE INDEX IF NOT EXISTS idx_partner_shared_with_id ON partner_entity (shared_with_id)',
@@ -8507,6 +8783,10 @@ class DatabaseAtV22 extends GeneratedDatabase {
   late final Index idxTrashedLocalAssetAlbum = Index(
     'idx_trashed_local_asset_album',
     'CREATE INDEX IF NOT EXISTS idx_trashed_local_asset_album ON trashed_local_asset_entity (album_id)',
+  );
+  late final Index idxAssetEditAssetId = Index(
+    'idx_asset_edit_asset_id',
+    'CREATE INDEX IF NOT EXISTS idx_asset_edit_asset_id ON asset_edit_entity (asset_id)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -8545,6 +8825,7 @@ class DatabaseAtV22 extends GeneratedDatabase {
     assetFaceEntity,
     storeEntity,
     trashedLocalAssetEntity,
+    assetEditEntity,
     idxPartnerSharedWithId,
     idxLatLng,
     idxRemoteAlbumAssetAlbumAsset,
@@ -8554,6 +8835,7 @@ class DatabaseAtV22 extends GeneratedDatabase {
     idxAssetFaceAssetId,
     idxTrashedLocalAssetChecksum,
     idxTrashedLocalAssetAlbum,
+    idxAssetEditAssetId,
   ];
   @override
   int get schemaVersion => 22;

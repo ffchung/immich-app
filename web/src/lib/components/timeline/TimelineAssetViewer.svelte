@@ -99,8 +99,12 @@
 
   const handleClose = async (asset: { id: string }) => {
     invisible = true;
-    $gridScrollTarget = { at: asset.id };
-    await navigate({ targetRoute: 'current', assetId: null, assetGridRouteSearchParams: $gridScrollTarget });
+    // Pop history directly instead of navigate to avoid creating extra history entries
+    // and URL format issues. The viewer was entered via navigate() which pushed an entry,
+    // so we just pop to go back cleanly.
+    if (globalThis.history && globalThis.history.length > 1) {
+      globalThis.history.back();
+    }
   };
 
   const handlePreAction = async (action: Action) => {

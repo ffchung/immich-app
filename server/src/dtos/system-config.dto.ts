@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import {
   ArrayMinSize,
@@ -448,7 +448,8 @@ class SystemConfigOAuthDto {
   mobileRedirectUri!: string;
 
   @IsString()
-  @ApiProperty({ description: 'OAuth prompt parameter (e.g. select_account, login, consent)' })
+  @Optional()
+  @ApiPropertyOptional({ description: 'OAuth prompt parameter (e.g. select_account, login, consent)' })
   prompt!: string;
 
   @IsString()

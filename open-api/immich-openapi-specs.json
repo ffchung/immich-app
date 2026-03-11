@@ -24548,7 +24548,6 @@
           "mobileOverrideEnabled",
           "mobileRedirectUri",
           "profileSigningAlgorithm",
-          "prompt",
           "roleClaim",
           "scope",
           "signingAlgorithm",

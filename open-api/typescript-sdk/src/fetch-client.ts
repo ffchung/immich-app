@@ -2615,7 +2615,7 @@ export type SystemConfigOAuthDto = {
     /** Profile signing algorithm */
     profileSigningAlgorithm: string;
     /** OAuth prompt parameter (e.g. select_account, login, consent) */
-    prompt: string;
+    prompt?: string;
     /** Role claim */
     roleClaim: string;
     /** Scope */

@@ -147,6 +147,7 @@ const sessionFactory = (session: Partial<Session> = {}) => ({
   expiresAt: null,
   userId: newUuid(),
   pinExpiresAt: newDate(),
+  oauthSid: newUuid(),
   isPendingSyncReset: false,
   appVersion: session.appVersion ?? null,
   ...session,

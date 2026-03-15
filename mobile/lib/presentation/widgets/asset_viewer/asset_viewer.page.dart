@@ -215,6 +215,21 @@ class _AssetViewerState extends ConsumerState<AssetViewer> {
         index = newIndex;
         _currentPage = index;
         _pageController.jumpToPage(index);
+      } else if (newIndex == null) {
+        // Asset no longer in timeline (-> deleted/trashed). We get two
+        // TimelineReloadEvents here because both the server sync and the local
+        // DB delete fire the watcher. The first one still has the asset in
+        // the buffer so the flag gets eaten by a no-op heroTag match.
+        // The second one sees the asset is gone but the flag is already false.
+        // This causes the viewer to not advance.
+        // The solution is to just always advance when the asset is missing.
+        if (index >= totalAssets) {
+          index = totalAssets - 1;
+          _pageController.jumpToPage(index);
+        }
+        _assetReloadRequested = false;
+        _onAssetReloadEvent(index);
+        return;
       }
     }
 

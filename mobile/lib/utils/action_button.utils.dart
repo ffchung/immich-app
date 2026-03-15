@@ -112,11 +112,13 @@ enum ActionButtonType {
         context.isOwner && //
             !context.isInLockedView && //
             context.asset.hasRemote && //
-            context.isTrashEnabled,
+            context.isTrashEnabled && //
+            !(context.asset is RemoteAsset && (context.asset as RemoteAsset).deletedAt != null),
       ActionButtonType.deletePermanent =>
-        context.isOwner && //
+        (context.isOwner && //
                 context.asset.hasRemote && //
-                !context.isTrashEnabled ||
+                (!context.isTrashEnabled || //
+                    (context.asset is RemoteAsset && (context.asset as RemoteAsset).deletedAt != null))) ||
             context.isInLockedView,
       ActionButtonType.delete =>
         context.isOwner && //

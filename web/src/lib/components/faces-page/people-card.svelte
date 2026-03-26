@@ -42,7 +42,7 @@
   use:focusOutside={{ onFocusOut: () => (showVerticalDots = false) }}
 >
   <a
-    href={Route.viewPerson(person, { previousRoute: Route.people() })}
+    href={Route.viewPerson(person)}
     draggable="false"
     onfocus={() => (showVerticalDots = true)}
   >

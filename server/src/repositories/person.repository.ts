@@ -323,6 +323,22 @@ export class PersonRepository {
       .where((eb) =>
         eb.and([
           eb('person.ownerId', '=', userId),
+          eb.exists((eb) =>
+            eb
+              .selectFrom('asset_face')
+              .whereRef('asset_face.personId', '=', 'person.id')
+              .where('asset_face.deletedAt', 'is', null)
+              .where('asset_face.isVisible', '=', true)
+              .where((eb) =>
+                eb.exists((eb) =>
+                  eb
+                    .selectFrom('asset')
+                    .whereRef('asset.id', '=', 'asset_face.assetId')
+                    .where('asset.visibility', '=', sql.lit(AssetVisibility.Timeline))
+                    .where('asset.deletedAt', 'is', null),
+                ),
+              ),
+          ),
           eb.or([
             eb(eb.fn('lower', ['person.name']), 'like', `${personName.toLowerCase()}%`),
             eb(eb.fn('lower', ['person.name']), 'like', `% ${personName.toLowerCase()}%`),

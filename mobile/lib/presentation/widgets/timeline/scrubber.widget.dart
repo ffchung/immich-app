@@ -337,7 +337,11 @@ class ScrubberState extends ConsumerState<Scrubber> with TickerProviderStateMixi
     _scrollController.jumpTo(centeredOffset.clamp(0.0, maxScrollExtent));
   }
 
-  void _onDragEnd(DragEndDetails _) {
+  void _onDragEnd(DragEndDetails _) => _endDrag();
+
+  void _onDragCancel() => _endDrag();
+
+  void _endDrag() {
     _labelAnimationController.reverse();
     setState(() {
       _isDragging = false;
@@ -393,6 +397,7 @@ class ScrubberState extends ConsumerState<Scrubber> with TickerProviderStateMixi
                   onVerticalDragStart: _onDragStart,
                   onVerticalDragUpdate: _onDragUpdate,
                   onVerticalDragEnd: _onDragEnd,
+                  onVerticalDragCancel: _onDragCancel,
                   child: _Scrubber(thumbAnimation: _thumbAnimation, labelAnimation: _labelAnimation, label: label),
                 ),
               ),

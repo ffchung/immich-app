@@ -98,7 +98,7 @@ class Drift extends $Drift implements IDatabaseRepository {
   }
 
   @override
-  int get schemaVersion => 22;
+  int get schemaVersion => 23;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -238,6 +238,22 @@ class Drift extends $Drift implements IDatabaseRepository {
           from21To22: (m, v22) async {
             await m.createTable(v22.assetEditEntity);
             await m.createIndex(v22.idxAssetEditAssetId);
+          },
+          from22To23: (m, v23) async {
+            // Rename duration_in_seconds → duration_in_milliseconds for all asset tables
+            final migrations = [
+              (v23.localAssetEntity, v23.localAssetEntity.durationInMilliseconds),
+              (v23.remoteAssetEntity, v23.remoteAssetEntity.durationInMilliseconds),
+              (v23.trashedLocalAssetEntity, v23.trashedLocalAssetEntity.durationInMilliseconds),
+            ];
+            for (final (table, column) in migrations) {
+              await m.alterTable(
+                TableMigration(
+                  table,
+                  columnTransformer: {column: const CustomExpression('duration_in_seconds * 1000')},
+                ),
+              );
+            }
           },
         ),
       );

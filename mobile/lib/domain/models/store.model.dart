@@ -76,6 +76,10 @@ enum StoreKey<T> {
   // Image viewer navigation settings
   tapToNavigate<bool>._(141),
 
+  // Map custom time range settings
+  mapCustomFrom<String>._(142),
+  mapCustomTo<String>._(143),
+
   // Experimental stuff
   photoManagerCustomFilter<bool>._(1000),
   betaPromptShown<bool>._(1001),

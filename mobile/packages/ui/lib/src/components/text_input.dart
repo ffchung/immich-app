@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class ImmichTextInput extends StatefulWidget {
   final String label;
@@ -12,7 +13,10 @@ class ImmichTextInput extends StatefulWidget {
   final List<String>? autofillHints;
   final Widget? suffixIcon;
   final bool obscureText;
-  final bool autoCorrect;
+  final bool autocorrect;
+  final SmartDashesType? smartDashesType;
+  final SmartQuotesType? smartQuotesType;
+  final List<TextInputFormatter>? inputFormatters;
 
   const ImmichTextInput({
     super.key,
@@ -27,7 +31,10 @@ class ImmichTextInput extends StatefulWidget {
     this.autofillHints,
     this.suffixIcon,
     this.obscureText = false,
-    this.autoCorrect = true,
+    this.autocorrect = true,
+    this.smartDashesType,
+    this.smartQuotesType,
+    this.inputFormatters,
   });
 
   @override
@@ -79,13 +86,16 @@ class _ImmichTextInputState extends State<ImmichTextInput> {
       ),
       obscureText: widget.obscureText,
       validator: _validateInput,
-      keyboardType: widget.keyboardType,
       textInputAction: widget.keyboardAction,
-      autocorrect: widget.autoCorrect,
-      autofillHints: widget.autofillHints,
       onTap: () => setState(() => _error = null),
       onTapOutside: (_) => _focusNode.unfocus(),
       onFieldSubmitted: (value) => widget.onSubmit?.call(context, value),
+      keyboardType: widget.keyboardType,
+      autofillHints: widget.autofillHints,
+      autocorrect: widget.autocorrect,
+      smartDashesType: widget.smartDashesType,
+      smartQuotesType: widget.smartQuotesType,
+      inputFormatters: widget.inputFormatters,
     );
   }
 }

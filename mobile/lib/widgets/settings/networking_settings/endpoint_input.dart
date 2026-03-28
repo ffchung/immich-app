@@ -4,6 +4,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/extensions/build_context_extensions.dart';
 import 'package:immich_mobile/models/auth/auxilary_endpoint.model.dart';
 import 'package:immich_mobile/providers/auth.provider.dart';
+import 'package:immich_ui/immich_ui.dart';
 import 'package:immich_mobile/widgets/settings/networking_settings/networking_settings.dart';
 
 class EndpointInput extends StatefulHookConsumerWidget {
@@ -116,7 +117,13 @@ class EndpointInputState extends ConsumerState<EndpointInput> {
           onTapOutside: (_) => focusNode.unfocus(),
           autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: validateUrl,
-          keyboardType: TextInputType.url,
+          textInputAction: TextInputAction.next,
+          keyboardType: UrlInputConfig.keyboardType,
+          autofillHints: UrlInputConfig.autofillHints,
+          autocorrect: UrlInputConfig.autocorrect,
+          smartDashesType: UrlInputConfig.smartDashesType,
+          smartQuotesType: UrlInputConfig.smartQuotesType,
+          inputFormatters: UrlInputConfig.inputFormatters,
           style: const TextStyle(fontFamily: 'GoogleSansCode', fontSize: 14),
           decoration: InputDecoration(
             hintText: 'http(s)://immich.domain.com',

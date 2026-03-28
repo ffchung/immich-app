@@ -9,7 +9,7 @@ import { DB } from 'src/schema';
 import { AssetFaceTable } from 'src/schema/tables/asset-face.table';
 import { FaceSearchTable } from 'src/schema/tables/face-search.table';
 import { PersonTable } from 'src/schema/tables/person.table';
-import { removeUndefinedKeys } from 'src/utils/database';
+import { hasFace, removeUndefinedKeys } from 'src/utils/database';
 import { paginationHelper, PaginationOptions } from 'src/utils/pagination';
 
 export interface PersonSearchOptions {
@@ -323,22 +323,7 @@ export class PersonRepository {
       .where((eb) =>
         eb.and([
           eb('person.ownerId', '=', userId),
-          eb.exists((eb) =>
-            eb
-              .selectFrom('asset_face')
-              .whereRef('asset_face.personId', '=', 'person.id')
-              .where('asset_face.deletedAt', 'is', null)
-              .where('asset_face.isVisible', '=', true)
-              .where((eb) =>
-                eb.exists((eb) =>
-                  eb
-                    .selectFrom('asset')
-                    .whereRef('asset.id', '=', 'asset_face.assetId')
-                    .where('asset.visibility', '=', sql.lit(AssetVisibility.Timeline))
-                    .where('asset.deletedAt', 'is', null),
-                ),
-              ),
-          ),
+          hasFace(eb),
           eb.or([
             eb(eb.fn('lower', ['person.name']), 'like', `${personName.toLowerCase()}%`),
             eb(eb.fn('lower', ['person.name']), 'like', `% ${personName.toLowerCase()}%`),
@@ -387,24 +372,7 @@ export class PersonRepository {
     const zero = sql.lit(0);
     return this.db
       .selectFrom('person')
-      .where((eb) =>
-        eb.exists((eb) =>
-          eb
-            .selectFrom('asset_face')
-            .whereRef('asset_face.personId', '=', 'person.id')
-            .where('asset_face.deletedAt', 'is', null)
-            .where('asset_face.isVisible', '=', true)
-            .where((eb) =>
-              eb.exists((eb) =>
-                eb
-                  .selectFrom('asset')
-                  .whereRef('asset.id', '=', 'asset_face.assetId')
-                  .where('asset.visibility', '=', sql.lit(AssetVisibility.Timeline))
-                  .where('asset.deletedAt', 'is', null),
-              ),
-            ),
-        ),
-      )
+      .where((eb) => hasFace(eb))
       .where('person.ownerId', '=', userId)
       .select((eb) => eb.fn.coalesce(eb.fn.countAll<number>(), zero).as('total'))
       .select((eb) => eb.fn.coalesce(eb.fn.countAll<number>().filterWhere('isHidden', '=', true), zero).as('hidden'))
